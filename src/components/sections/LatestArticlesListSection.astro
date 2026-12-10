@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  articles: CollectionEntry<"articles">[];
+}
+
+const { articles } = Astro.props;
+---
+
+<section class="latest-articles">
+  <div class="container">
+    <div class="latest-articles__header">
+      <h2 class="latest-articles__title">Latest articles</h2>
+      <span class="latest-articles__note">{articles.length} more reads</span>
+    </div>
+
+    <div class="article-list">
+      {articles.map((article) => (
+        <a href={`/articles/${article.id}`} class="article-row">
+          <div class="article-row__meta">
+            <time datetime={article.data.pubDate.toISOString()} class="article-row__date">
+              {article.data.pubDate.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+              }).toUpperCase()}
+            </time>
+            {article.data.readTime && (
+              <span class="article-row__read-time">{article.data.readTime}</span>
+            )}
+          </div>
+          <div class="article-row__body">
+            <h3 class="article-row__title">{article.data.title}</h3>
+            {article.data.description && (
+              <p class="article-row__excerpt">{article.data.description}</p>
+            )}
+          </div>
+          <span class="article-row__arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

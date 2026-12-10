@@ -1,0 +1,18 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+
+interface Props {
+  article: CollectionEntry<"articles">;
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+---
+
+<main>
+<h1>{article.data.title}</h1>
+<p>Published on: {article.data.pubDate.toDateString()}</p>
+<Content />
+</main>
+
+

@@ -1,0 +1,31 @@
+---
+import HeroSection from '@/components/sections/HeroSection.astro';
+import FeaturedArticleSection from '@/components/sections/FeaturedArticleSection.astro'
+import LatestArticlesListSection from '@/components/sections/LatestArticlesListSection.astro'
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  articles: CollectionEntry<"articles">[];
+}
+
+const { articles } = Astro.props;
+---
+
+
+
+
+  <main>
+    <!-- 2. HERO / PAGE HEADER -->
+    <HeroSection />
+
+    <!-- 3. FEATURED ARTICLE -->
+    <FeaturedArticleSection />
+
+    <!-- 4. LATEST ARTICLES LIST -->
+     <LatestArticlesListSection articles={articles}/>
+    
+  </main>
+
+  
+
+

@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  articles: CollectionEntry<"articles">[];
+}
+
+const { articles } = Astro.props;
+---
+
+<main>
+<h1>All Articles</h1>
+<ul>
+  {articles.map((article) => (
+    <li>
+      <a href={`/article/${article.id}`}>
+        <h2>{article.data.title}</h2>
+      </a>
+      <p>Published on: {article.data.pubDate.toDateString()}</p>
+      {article.data.description && <p>{article.data.description}</p>}
+    </li>
+  ))}
+</ul>
+</main>

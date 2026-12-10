@@ -1,0 +1,40 @@
+---
+const currentPath = Astro.url.pathname;
+---
+
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="wordmark">Building Websites Plus</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a 
+        href="/" 
+        class:list={['site-nav__link', { 'site-nav__link--active': currentPath === '/' }]}
+      >
+        Index
+      </a>
+      <a 
+        href="/articles" 
+        class:list={['site-nav__link', { 'site-nav__link--active': currentPath.startsWith('/articles') }]}
+      >
+        Articles
+      </a>
+      <a 
+        href="/about" 
+        class:list={['site-nav__link', { 'site-nav__link--active': currentPath.startsWith('/about') }]}
+      >
+        About
+      </a>
+      <a 
+        href="/contact" 
+        class:list={['site-nav__link', { 'site-nav__link--active': currentPath.startsWith('/contact') }]}
+      >
+        Contact
+      </a>
+      <a href="/get-started" class="btn btn--primary btn--sm">
+        Get started
+      </a>
+    </nav>
+  </div>
+</header>
+

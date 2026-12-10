@@ -1,0 +1,38 @@
+---
+import Navigation from '../components/ui/Navigation.astro';
+import Footer from '../components/ui/Footer.astro';
+import '../styles/styles.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Buliding Websites Plus',
+	description = 'A modern web studio built for clean, fast front-end architecture.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+	</head>
+
+	<body>
+		<!-- <img id="background" src={background.src} alt="" fetchpriority="high" />-->
+		<Navigation />
+		<slot />
+		<Footer />
+	</body>
+
+</html>
+
