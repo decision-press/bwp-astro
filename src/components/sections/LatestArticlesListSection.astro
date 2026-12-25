@@ -17,7 +17,7 @@ const { articles } = Astro.props;
 
     <div class="article-list">
       {articles.map((article) => (
-        <a href={`/articles/${article.id}`} class="article-row">
+        <a href={`/article/${article.id}`} class="article-row">
           <div class="article-row__meta">
             <time datetime={article.data.pubDate.toISOString()} class="article-row__date">
               {article.data.pubDate.toLocaleDateString('en-US', {
