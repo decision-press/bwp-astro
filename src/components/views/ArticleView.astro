@@ -9,10 +9,12 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 ---
 
-<main>
+<main class="container">
 <h1>{article.data.title}</h1>
 <p>Published on: {article.data.pubDate.toDateString()}</p>
+<article class="article-content">
 <Content />
+</article>
 </main>
 
 
